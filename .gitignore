@@ -1,0 +1,66 @@
+# Build artifacts
+bin/
+obj/
+out/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# JetBrains Rider / ReSharper
+.idea/
+*.sln.iml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings
+*.DotSettings.user
+
+# Logs, caches, temps
+*.log
+*.tlog
+*.cache
+*.pid
+*.tmp
+
+# Test results / coverage
+TestResult*/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+*.opencover.xml
+
+# NuGet / artifacts
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+
+# Node (se houver frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# ASP.NET Core: mantenha apenas o base
+appsettings.*.json
+!appsettings.json
+

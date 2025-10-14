@@ -1,0 +1,94 @@
+﻿@model GameModel
+
+@{
+    ViewData["Title"] = "Letrando";
+}
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/Letrando.styles.css" asp-append-version="true" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins&display=swap">
+
+
+<!-- Popup Modal -->
+<div class="modal fade" id="popupResultado" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 rounded-3" style="background-color: #6aaa64;">
+            <div class="modal-body text-center">
+                <p id="mensagemResultado" style="color: white; font-size: 1.6rem; font-weight: 800; margin-bottom: 10px;">
+                </p>
+                <div class="d-flex justify-content-center gap-4">
+                    <button id="btnNovoJogo" onclick="novoJogo()" class="btn btn-sm" style="background-color: #c9b458; color: white; font-weight: 800;">Novo Jogo</button>
+                    <button class="btn btn-sm" style="background-color: #FF5A5A; color: white; font-weight: 800;" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="container">
+        @* <div class="statusGame"><span id="resultGame">ufa!</span></div> *@
+        <div class="boardContainer">
+            @for (int x = 0; x < Model.QuantidadePalavras; x++)
+            {
+                <div class="board">
+                    <!-- Linhas do tabuleiro -->
+                    @for (int i = 0; i < Model.QuantidadeTentativas; i++)
+                    {
+                        <div class="linha">
+                            @for (int j = 0; j < Model.QuantidadeLetras; j++)
+                            {
+                                <div class="cell"></div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+</div>
+
+<div id="virtual-keyboard"></div>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+<script>
+    let currentRow = @Model.LinhaSelecionada;
+    let currentCellIndex = 0;
+    let rows = document.querySelectorAll(".board .linha");
+    const maxLetters = @Model.QuantidadeLetras;
+    let maxTentativa = @Model.QuantidadeTentativas;
+
+    createVirtualKeyboard();
+    atualizarEstadoCelulas(currentRow, maxTentativa);
+    highlightCell();
+
+    @* Listeners *@
+    document.querySelectorAll(".key").forEach(button => {
+        button.addEventListener("click", () => {
+            const key = button.dataset.key;
+            handleKeyPress(key);
+        })
+    });
+    document.addEventListener("keydown", (event) => {
+        let key = event.key;
+        const regexLetrasComAcento = /^[a-zA-ZáÁàÀâÂãÃéÉêÊíÍóÓôÔõÕúÚüÜçÇ]$/;
+        const linhaAtiva = document.querySelector(".linha.ativa");
+        const cells = linhaAtiva.querySelectorAll(".cell");
+
+        if (key === "Backspace" || key === "Enter" || key === "ArrowLeft" || key === "ArrowRight" || regexLetrasComAcento.test(key)) {
+            event.preventDefault();
+            handleKeyPress(key);
+        }
+    });
+
+    // JavaScript
+    function novoJogo() {
+        fetch('/Letrando/SorteiaPalavra', { method: 'POST' })
+            .then(() => {
+                location.reload();
+            });
+    }
+
+
+</script>

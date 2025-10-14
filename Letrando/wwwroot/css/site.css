@@ -1,0 +1,234 @@
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    background-color: #42213D;
+    font-weight: 800;
+    margin: 0px;
+}
+
+
+.titulo {
+    font-size: 52px;
+    font-family: 
+}
+
+
+/*Letrando Board Game*/
+.container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.boardContainer{
+    display: flex;
+    justify-content: center;
+}
+
+.board {
+    width: fit-content;
+    display: inline-grid;
+}
+
+    /*.board:nth-of-type(n+2) {*/
+    .board:not(:first-child) {
+        margin-left: 50px;
+    }
+
+.linha {
+    justify-content: center;
+    width: fit-content;
+    display: flex;
+}
+
+    .linha.desabilitada {
+        pointer-events: none; /* impede interação */
+        opacity: 0.4; /* deixa mais "apagada" */
+        background-color: #2c2c2c; /* contraste com #065c30d9 */
+    }
+
+    .linha.preenchida {
+        background-color: #2c2c2c; /* contraste com #065c30d9 */
+        pointer-events: none; /* evita interações */
+        opacity: 0.6; /* aparência "congelada" */
+    }
+
+.cell {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #d1d5db;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    background-color: white;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin: 3px;
+}
+
+    .cell:hover {
+        transform: scale(0.90);
+    }
+
+    .cell.filled {
+        animation: pop 0.1s ease;
+    }
+
+    .cell.ativa {
+        border: 3px solid #007bff;
+        outline: none;
+    }
+
+    .cell.faltaPreencher {
+        background-color: #2c2c2c; /* vermelho claro */
+    }
+
+
+    .cell[data-state="correct"] {
+        background-color: #10b981; /* Verde */
+        border-color: #10b981;
+        color: white;
+    }
+
+    .cell[data-state="present"] {
+        background-color: #f59e0b; /* Amarelo */
+        border-color: #f59e0b;
+        color: white;
+    }
+
+    .cell[data-state="absent"] {
+        background-color: #6b7280; /* Cinza */
+        border-color: #6b7280;
+        color: white;
+    }
+
+.pop {
+    animation: popIn 0.2s ease;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+    }
+
+    50% {
+        transform: scale(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.correta {
+    background-color: #6aaa64;
+    color: white;
+}
+
+.posicaoErrada {
+    background-color: #c9b458;
+    color: white;
+}
+
+.errada {
+    background-color: #787c7e;
+    color: white;
+}
+
+
+#virtual-keyboard {
+    display: grid;
+    font-family: 'Poppins', sans-serif;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    max-width: 600px;
+    margin: 50px auto;
+    justify-items: center;
+}
+
+.key {
+    background-color: #FFF;
+    border: none;
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+    min-width: 70px;
+    height: 30px;
+    padding: 4px 16px;
+    font-weight: 800;
+}
+
+    .key:hover {
+        background-color: #bcbfc3;
+        transform: scale(0.90);
+    }
+
+    .key.wide {
+        grid-column: span 2;
+        min-width: 140px;
+    }
+
+    .key.correta {
+        background-color: #6aaa64; /* verde */
+        color: white;
+    }
+
+    .key.posicaoErrada {
+        background-color: #c9b458; /* amarelo */
+        color: white;
+    }
+
+    .key.errada {
+        background-color: #787c7e; /* cinza escuro */
+        color: white;
+    }
+
+@keyframes pop {
+    0% {
+        transform: scale(0.8);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.statusGame {
+    display: block;
+    min-width: 250px;
+    padding: 0px 13px;
+    height: 26px;
+    background-color: #007bff;
+    margin-bottom: 30px; 
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+}
